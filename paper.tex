@@ -1,0 +1,563 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1.04in,vmargin=0.96in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{ink}{RGB}{17,72,100}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdfauthor={Michael Stroud},pdftitle={Divisibility by 315 in distinct odd covering systems}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1.6pt}
+\setlength{\footskip}{28pt}
+\raggedbottom
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{claim}{Theorem}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\pp}[1]{(#1)_+}
+\newcommand{\Cost}{\Phi}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\title{\vspace{-0.7cm}Divisibility by 315 in distinct odd\\covering systems}
+\author{Michael Stroud}
+\date{13 December 2026 \quad $\cdot$ \quad Preprint \quad $\cdot$ \quad Unrefereed}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the least common multiple of the moduli in any finite covering of the integers by residue classes with distinct odd moduli greater than one is divisible by $315$. The main step is to force a factor of seven, even when the modulus three occurs. We bound the cost of covering with repeated moduli after fixing the ternary and quinary coordinates. In these two coordinates, a residue chosen once must serve at several different prime-power depths. Preserving this constraint reduces the final comparison to $3{,}000$ strict integer inequalities. The proof includes a separate derivation of the factor $45$. The accompanying Lean 4 formalization uses the standard library and seven finite computations evaluated by the Lean compiler.
+\end{abstract}
+
+\section{Statement and plan}
+Let $\mathcal C=\{a_i\bmod m_i:1\le i\le n\}$ be a finite family of congruence classes. It is a covering if every integer belongs to at least one class. Let $Q$ be the least common multiple of the $m_i$.
+
+\begin{claim}\label{main}
+If $\mathcal C$ is a covering and its moduli are distinct odd integers greater than one, then $315\mid Q$.
+\end{claim}
+
+In particular some modulus has a factor of seven. The theorem allows arbitrary prime powers. The factor of seven may occur in a composite modulus. Whether any such covering exists is the Erd\H{o}s--Selfridge problem, which remains open.
+
+Dai, Li, Li and Yi \cite[Theorem 1.1]{dai} prove $45\mid Q$. Thus the main issue is $7\mid Q$. Gokalp \cite{gok} reports the alternatives $315\mid Q$, $2025\mid Q$ or $3375\mid Q$. Eriksson \cite{erik,erik2} reports a dichotomy whose alternative to $315\mid Q$ requires the moduli $3,5,9$, among further restrictions. The argument here includes this alternative. An earlier project report under the name Linden \cite{board} records a candidate proof using a different computation. We make no priority claim. The formal proof uses none of these results as a hypothesis.
+
+\paragraph{Why common choices matter.}
+Suppose $7\nmid Q$. Write each modulus as $3^\alpha5^\beta v$ with $\gcd(v,210)=1$. On fixing the first two coordinates, several classes can project to the same $v$. Their count is charged by an increasing convex function. Consider, for instance, marks with quinary exponent one. A bound involving two quinary columns sees these marks, as does one involving three columns. The same ternary residues must be used in both. Maximizing each term separately would allow the marks to move. We retain one choice per column across terms and across the linear pieces of a given price. In the tightest case, separate choices raise the estimate from $0.9973$ to $1.0758$, crossing the threshold of one (Section~\ref{replay}).
+
+Sections~\ref{tail}--\ref{mult} construct necessary costs for the exterior labels $v$. Sections~\ref{cells}--\ref{bound} apply them to the first two coordinates. Section~\ref{replay} gives the finite comparison. Section~\ref{nine} derives $45\mid Q$ within the same proof. The last section explains how to audit the formalization.
+
+\section{A finite comparison for repeated moduli}\label{tail}
+We work with finite lists throughout. Fix an arbitrary bound $h\ge1$ on the moduli of a list and an integer $b\ge1$. A price $\Phi$ assigns a nonnegative rational number to a capacity vector $N=(N_d)_{d\ge1}$ of nonnegative integers. It is \emph{necessary at $b$} if $\Phi(N)\ge1$ whenever
+\begin{itemize}
+\item a list with moduli $1<d\le h$, all coprime to $b$, covers the integers, and
+\item $N_d$ is at least one and at least the number of list entries with modulus $d$, for every $d$.
+\end{itemize}
+Here repetitions are allowed. Labels that cannot occur may still receive positive capacities. Every price will use only finitely many labels. With $\ind$ the all-ones vector, write $V(n)=\Phi(n\,\ind)$ for the diagonal. We use increasing prices with increasing differences, meaning
+\[
+ \Phi(z+u+v)-\Phi(z+u)\ \ge\ \Phi(z+v)-\Phi(z)
+ \qquad (u,v\ge0).
+\]
+Examples are nonnegative combinations of constants and hinges $h_t(\ell(N))=(\ell(N)-t)_+$ on nonnegative integer linear forms. We use ideas from the distortion method of Balister et al.\ \cite{bbmst} and the comparisons of \cite{dai}. We prove the needed estimates below.
+
+\begin{lemma}[Nested events]\label{nested}
+If $E_i$ have probabilities at most $a_i$ and $v_i\ge0$, the expected increase in $\Phi$ from adding $\sum_i v_i\ind_{E_i}$ at $z$ is at most
+\[
+ \sum_i a_i\left(\Phi\left(z+\sum_{j\le i}v_j\right)
+                   -\Phi\left(z+\sum_{j<i}v_j\right)\right).
+\]
+\end{lemma}
+\begin{proof}
+Telescope in the indicated order. On $E_i$ the gain is at most that obtained if every preceding event occurred. These gains are nonnegative. Integrate and sum.
+\end{proof}
+
+\subsection{Inserting a prime}
+Let $p$ be prime, $L=p-1$, and $\Phi$ necessary at $bp$. We seek a price necessary at $b$. Define
+\[
+ C_0=N,\qquad C_k(d)=N_d+\sum_{j=1}^k N_{p^jd},\qquad U=\Phi(N),
+\]
+\[
+ a_h=\sum_{j=1}^h p^{-j}N_{p^j},\qquad
+ B_h=\sum_{k=1}^h p^{-k}\big(\Phi(C_k)-\Phi(C_{k-1})\big).
+\]
+If $N$ bounds a covering at $b$ and $U\le1$, then
+\begin{equation}\label{deficit}
+                      (1-a_h)(1-U)\le B_h .
+\end{equation}
+Indeed, fix a uniform residue modulo $p^h$. Every occurring exponent is at most $h$. On any residue avoiding the pure powers of $p$, the compatible classes cover on the remaining coordinates by the Chinese remainder theorem. Their moduli after removing the $p$-part are coprime to $bp$. Start their counts at $N$, then add each matching mark of exponent $k$ at its remaining label. This overcounts harmlessly. At each residue the resulting price plus $1-U$ times the number of pure hits is at least one. A mark at exponent $k$ has mass $p^{-k}$. Apply Lemma~\ref{nested} in increasing order of exponent, grouping equal caps and padding each increment to the corresponding full layer. This gives \eqref{deficit}. Extra entries at irrelevant labels, including label one, only increase the upper estimate.
+
+For $1\le t<L$, put $c=L/(L-t)$. We obtain the necessary price at $b$
+\begin{equation}\label{insert}
+                 U+cB_h+\frac{(La_h-t)_+}{L-t}.
+\end{equation}
+For $U\ge1$ this is immediate. Otherwise use \eqref{deficit} and $(La_h-t)_+\ge(La_h-t)(1-U)$. Telescoping the mixed part gives a convex combination of the $\Phi(C_k)$, with coefficient $1-c/p$ on $U$ and the last prefix absorbing the remaining geometric weight. The pure term is a scaled hinge on an integer linear form after clearing denominators. This proves closure of the indicated hinge class.
+
+\subsection{A uniform start on the large primes}\label{cubic}
+Suppose $p\ge100$ and $V(n)\le K n^3$ for $n\ge1$. Take $t=\lfloor(p+1)/3\rfloor$. On the diagonal, \eqref{insert} gives the update
+\begin{equation}\label{cubicstep}
+             K\longmapsto (1+11/L)K+2/L^3 .
+\end{equation}
+Here and below an update to an upper bound permits increasing it. To see \eqref{cubicstep}, the pure term is at most $(n-t)_+/(L-t)\le 2(n/L)^3$. For $n\le L$ use $3x-1\le4x^3$ at $x=n/L$ and $3t\ge L$. For $n\ge L$ use $2t\le L$.
+
+For the mixed term, let $\Pr(J\ge k)=p^{-k}$ for $0\le k\le h$ and $J\le h$. Then $B_h=\E\Phi(C_J)-U$. Since $c\le p$, the coefficient of the value at $J=0$ after combining terms is nonnegative. We can substitute the cubic bound at every prefix. For $r=29/(4L)$ and $x\ge1$,
+\[
+ Lx^3+(x+1)^3+r(x+1)^2 \le p(x^3+rx^2).
+\]
+This follows by expansion, using $r\le1/12$ and $4Lr=29$. Backward induction gives $\E(1+J)^3\le1+r$. As $29c\le44$, the mixed term is at most $(1+11/L)Kn^3$.
+
+When $b$ contains every prime up to $h$, the zero price suffices. Insert the remaining primes above a cutoff in decreasing order. For $X=2^j$, $j\ge22$, any subset of the primes in $(X,2X]$ has size $m\le2X/j$, since their product divides $\binom{2X}X\le 4^X$. In particular $11m\le X$. The product of the factors $1+11/(p-1)$ on this interval is at most three. For a rational proof set $P(x)=6+6x+3x^2+2x^3$. Then $(1+u)P(x)\le P(x+u)$ for $u\ge0$, $0\le x\le1$, and $P(1)\le18$. The sum of added charges, including the growth within the block, is at most $6m/X^3\le3/(5X^2)$. As $3\cdot3/4+3/5<3$, descending induction over finitely many dyadic blocks gives $K\le3/X^2$.
+
+Starting at $X=2^{24}$, the checker executes \eqref{cubicstep} down to $2^{20}$, rounding up in units of $10^{-32}$. It verifies $K\le 177\cdot10^{-15}$ there. This estimate is uniform in $h$. Inserting a prime larger than $h$ is allowed, since the comparison also holds if that prime occurs in no modulus.
+
+\subsection{Passage to scalar prices}
+We now use prices of the form $\Phi(N)=\sum_s f_s(N_{d_s})$ with each $f_s$ nonnegative, increasing and convex on the nonnegative integers. A hinge on $\sum_j w_jN_{d_j}$, with $W=\sum_j w_j>0$, is at most
+\[
+              \sum_j(w_j/W) h_t(WN_{d_j})
+\]
+by convexity, with equality on the diagonal. A zero linear form contributes nothing. This gives a scalar price with unchanged diagonal.
+
+We can also prescribe a larger convex diagonal on any finite initial interval $[0,B]$, without decreasing any component on that interval. Suppose $f+g\le W$ there, where all three functions are increasing, nonnegative and convex. Let $b_0$ be the greatest increasing convex minorant of $W-f$. It dominates $g$, and $a_0=W-b_0$ dominates $f$. To see that $a_0$ is convex, at each interior contact point use $a_0=f$ there and $a_0\ge f$ at its neighbors. At a noncontact point the slopes of $b_0$ on either side agree, since its value could otherwise be raised. At zero either there is contact or the first slope of $b_0$ is zero. Thus $a_0$ is increasing as well. This construction is rational, for example by taking the lower convex envelope with a horizontal initial segment if needed. Splitting recursively proves the assertion for any finite sum. Extend the resulting functions with their final slopes.
+
+The interval can always be taken sufficiently large. In a list with moduli at most $h$, reduce residues modulo their moduli and remove duplicate classes. There are at most $\sum_{d\le h}d$ different classes. It suffices to preserve necessity up to one plus that bound, by monotonicity and padding. This observation will also permit finite hinge expansions of scalar prices.
+
+\section{A diagonal-preserving insertion}\label{transfer}
+Take $h\ge32$. For $k=1,\ldots,h$ let $\mu_k=L/p^k$ and let $\mu_{h+1}=p^{-h}$. Write $\E_\mu$ for this finite average. Put
+\[
+ x=\E_\mu N_{p^k},\qquad
+ B=p^{-1}\big(\E_\mu\Phi(C_k)-U\big).
+\]
+Then $x\ge La_h$ and $B=B_{h+1}\ge B_h$. The next lemma permits a multiplier depending on the integer level of the pure count.
+
+\begin{prop}\label{tilt}
+Let $0\le\lambda_1\le\cdots\le\lambda_L$. Let $H$ be nonnegative, increasing and convex, extended linearly between consecutive integers, with $H(L)\ge1$. Suppose a nonnegative mixed price $G$ satisfies
+\begin{equation}\label{endpoint}
+ H(i)+G\ge 1+\lambda_i\{B-(1-i/L)(1-U)\}\qquad(1\le i\le L).
+\end{equation}
+Then $\E_\mu H(N_{p^k})+G$ is necessary at $b$.
+\end{prop}
+\begin{proof}
+Jensen reduces the conclusion to $H(x)+G\ge1$. This holds for $x\ge L$ and at both neighboring endpoints if $U\ge1$. Otherwise put $i=\lfloor x\rfloor$, $v=x-i$, $w=1-v$, $A=(1-i/L)(1-U)$ and $C=(1-(i+1)/L)(1-U)$. Then $C\le A$ and $wA+vC\le B$ by \eqref{deficit}, hence $C\le B$. It follows that
+\[
+ w\lambda_i A+v\lambda_{i+1}C
+ =\lambda_i(wA+vC)+v(\lambda_{i+1}-\lambda_i)C
+ \le(w\lambda_i+v\lambda_{i+1})B .
+\]
+Average \eqref{endpoint} at the two endpoints.
+\end{proof}
+
+\subsection{Splitting the mixed columns}\label{split}
+For $p\ge17$ choose an integer $t$ with $1\le t<L$ and use
+\[
+ \lambda_i=\frac L{L-\min(i,t)},\qquad q_i=\lambda_i/p,\qquad
+ T(i)=\frac{(i-t)_+}{L-t}.
+\]
+The same formulas define the sequences for all positive integers. Since $1-\lambda_i(1-i/L)=T(i)$, the right side of \eqref{endpoint} is at most $T(i)+U+\lambda_i B$. We split this last expression into scalar prices in a way that is exact on the diagonal.
+
+For any increasing sequence $d$ on the positive integers set
+\[
+ P_d(n)=\sum_{1\le m<n}q_m\Delta d(m),\qquad
+ R_d(i)=q_i d(i)-P_d(i),\qquad \Delta d(m)=d(m+1)-d(m).
+\]
+Monotonicity of $q$ gives the discrete Young inequality
+\begin{equation}\label{young}
+           q_i d(n)\le P_d(n)+R_d(i),\qquad
+           \Delta R_d(i)=(q_{i+1}-q_i)d(i+1).
+\end{equation}
+Indeed, compare the sum between $i$ and $n$ with the same increments at the constant multiplier $q_i$.
+
+Fix a scalar summand $f(N_d)$ and a height $k$ sampled from $\mu$. Order the $k+1$ inputs as $z_j=N_{p^{j+1}d}$ for $0\le j<k$ and $z_k=N_d$. Let $b_j(n)=\ind_{j=k}f(n)$ and define
+\[
+ d_j(n)=\ind_{j=k} f(k+1)-b_j(n)
+                 +\sum_{1\le m<n}\Delta f((k+1)m+j).
+\]
+Then
+\[
+ f\left(\sum_{j=0}^k z_j\right)-f(z_k)\le\sum_{j=0}^k d_j(z_j).
+\]
+To see this, start at all ones and raise each level from $m$ to $m+1$ in the stated order, omitting moves beyond $z_j$. Just before position $j$ the total is at most $(k+1)m+j$. Convexity bounds its gain. There is equality for equal inputs. In particular $\sum_j d_j(n)=f((k+1)n)-f(n)$.
+
+Each $d_j$ is increasing. Apply \eqref{young} and use $b_j+P_{d_j}$ as the price on that column. For $j<k$ its slope at $m$ is $q_m\Delta f((k+1)m+j)$. At position $k$ it is
+\[
+ (1-q_m)\Delta f(m)+q_m\Delta f((k+1)m+k).
+\]
+These slopes are nonnegative and nondecreasing because $q_m$ increases in $[0,1]$ and the second slope being averaged at position $k$ is larger. The values at one are nonnegative. Extend each price to zero by its value at one.
+
+Average over $k$ and sum over $f$. The transfers $R_d$ are linear in $d$, so the single price on pure powers is
+\[
+ H(i)=T(i)+R_D(i),\qquad W(m)=\E_\mu V((k+1)m),\qquad D(m)=W(m)-V(m).
+\]
+Here $D$ is nonnegative and increasing. We check $q_t W(t)\le1$. Below $t$ the slopes of $H$ are $(q_{i+1}-q_i)D(i+1)$, which are nonnegative and nondecreasing. At $t$ and above the slope is $1/(L-t)$. If $t>1$, the preceding slope is $q_tD(t)/(L-t+1)$, so the transition is convex. Also $H(1)\ge0$ and $H(L)\ge1$. Proposition~\ref{tilt} applies. Since the splitting of $T(i)+U+\lambda_iB$ is exact on equal inputs with $i=m$, the new diagonal is
+\begin{equation}\label{next}
+             V_{\rm new}(m)=(1-q_m)V(m)+q_mW(m)+T(m),\qquad m\ge1 .
+\end{equation}
+
+\subsection{Integer enclosures}
+Use scale $S=10^{18}$. At each prime the calculation stores upper endpoints for $S V$ at a mesh of positive integers ending at $N_*=2^{20}$. A mesh of width $w$ uses the integers up to $w$, then $w$ equal subintervals of each successive doubling. Between consecutive knots take the upper chord, rounding up. At $n\ge N_*$ use the last upper value times $(n/N_*)^3$. This continuation is valid initially. It is preserved by \eqref{next} because $q_n=q_{N_*}$ there, both averages admit the same cubic scaling, and $2t\le N_*$ gives $N_*^3(n-t)\le n^3(N_*-t)$.
+
+For each knot $n$, evaluate $W(n)$ backwards. Given a bound at the next step, combine it with the current upper value at $(k+1)n$ in proportions $1:L$, round up and take the maximum with the current upper value. After depth $D_0$ use the terminal bound $2(D_0+2)^3$ times the last upper endpoint of the mesh. Indeed $V((k+1)n)$ is at most $(k+1)^3$ times that endpoint in the same units. The successive geometric terms of this majorant have ratio at most $8/p<1/2$. All upper divisions round up, including the separate mixed and pure terms in \eqref{next}. The recurrence works for a shorter finite geometric law too, since $V$ increases.
+
+The width is $8$ for $10^4<p\le2^{20}$ and $128$ for $17\le p\le10^4$. At the change of width evaluate the old upper bound at the new knots. The depths $D_0$ are $6,9,16,32$ in the ranges $p\ge10^5$, $10^4<p<10^5$, $211\le p\le10^4$, and $17\le p<211$, respectively. At $p=211$ the retained-coefficient calculation below uses depth $32$. The thresholds are proposals in \code{GridCode.lean}. The verifier checks $1\le t<L$, $2t\le N_*$ and $q_t W(t)\le1$ at every step, using an upper bound for $W$.
+
+After inserting every prime above 211, the computed endpoints are at most the proposed values in \code{HighData.lean}. We require equality with these proposed values at the knots. For each one there is an explicitly tested line of nonnegative slope through that point, below all the other points. Its slope is at most three times the last value divided by $N_*$. Take the maximum of the actual diagonal and these lines. The cubic continuation still dominates. The scalar splitting argument of Section~\ref{tail}, applied on a sufficiently long interval containing the mesh, realizes this larger diagonal exactly there. Linear extension preserves the upper bound by convexity of the diagonal before extension.
+
+Starting with these exact endpoints, we retain lower endpoints too. For a knot $b$ with predecessor $a$ and $b\le n$ before the next knot, convexity gives the lower bound
+\[
+ \underline V(b)+(n-b)\frac{(\underline V(b)-\overline V(a))_+}{b-a}.
+\]
+Use just the first value if there is no predecessor. At and above the last knot one may use its predecessor in the same formula. For lower bounds on $W$, start the backward average at zero after depth $32$, which is valid since $h\ge32$. Round down. Formula~\eqref{next} is increasing in both inputs.
+
+\subsection{Keeping shared coefficients}\label{storage}
+Write a stored vector as a single scalar price
+\[
+          f(n)=S^{-1}\sum_{t=1}^{m}u_t h_t(n),\qquad u_t\in\NN .
+\]
+It stands for $\sum_d\alpha_d f(N_d)$ with nonnegative shares summing to one. The shares may depend on the input height $h$. They are the same for every hinge of this vector. At any stage the full necessary price is a sum of stored vectors and an unrecorded family of nonnegative increasing convex functions, one per term. All arguments are padded to one, so each function can be made constant from zero to one.
+
+One can extract a single hinge from the unrecorded family up to its aggregate coefficient at that hinge. Indeed the aggregate coefficient is the second difference on the diagonal after subtracting all stored contributions. Split the requested amount proportionally among the available coefficients. Removing it leaves convex and increasing functions. Lower bounds follow by using lower endpoints at the two outer arguments and the upper endpoint at the center, and truncating negative estimates to zero. At the first hinge the value at zero equals that at one.
+
+In each insertion from 211 down through 17, apply the transfer of Section~\ref{split} to each stored vector. For the column of exponent $j$, its shares move from labels $d$ to labels $p^jd$. In each sampled height $k$ its new slope at $m\ge1$ is
+\begin{equation}\label{transport}
+\begin{cases}
+ (1-q_m)\Delta f(m)+q_m\Delta f((k+1)m+k),&j=0,\\
+ q_m\Delta f((k+1)m+j-1),&1\le j\le k,\\
+ 0,&j>k .
+\end{cases}
+\end{equation}
+The slopes are nondecreasing for each $k$. We can thus keep lower bounds on the hinge coefficients using just $k=1,\ldots,8$, taking the floor of a new slope minus the ceiling of the preceding slope, with negative results replaced by zero. For pure powers use the slopes of $H$ and the two enclosures for $W,V$. All coefficients omitted by selection, truncation or rounding remain in the unrecorded family. No lower estimate is substituted for a necessary price.
+
+The implementation works with the first 52 hinges, keeps $0\le j\le4$, and retains up to 940 vectors after each insertion. It ranks candidates by $\sum_t\lfloor u_t/t\rfloor$ in decreasing order, breaking ties by the original ordering. This heuristic only selects terms to keep. After extracting available single hinges again, it writes 992 vectors with 45 coefficients each, including zero vectors. For the next step it retains only the first 25 coefficients of each. The discarded terms return to the remainder. Subtracting the retained prices and the value at one from the diagonal gives bounds on the remaining nonconstant part. The value at one is bounded above by $790639076493432/S$.
+
+\paragraph{Compression.}
+A sparse array of nonnegative numbers $a_{ij}$ permits replacement of shapes $f_i$ by $g_j$ if $f_i(n)\le\sum_j a_{ij}g_j(n)$ for every $n$, and $\sum_i a_{ij}\le1$ for every $j$. Send each incoming share to the new shapes in those proportions and assign unused shares arbitrarily. This can only raise the necessary price. The checker compares values through the last possible hinge and compares terminal slopes. The replacements at 17 use 331 shapes. They are checked \emph{after} the estimate for the unrecorded part, which is unchanged.
+
+\section{Variable multipliers at 13 and 11}\label{mult}
+Suppose we have a constant $b_0$, stored prices and a remainder. In Proposition~\ref{tilt} we now choose the increasing multiplier sequence entry by entry. Put $\beta_i=1-i/L$. For a stored price $f$, fix a label $d$ and write $a=N_d$, $u_j=N_{p^jd}$. Let $\sigma$ be its terminal slope. For $1\le j\le3$ define
+\[
+ G_j(a,z)=\sum_{k=j}^{8}\frac{L}{p^{k+1}k}
+       [f(a+kz)-f(a)] + p^{-9}\sigma z.
+\]
+The contribution to $B$ is bounded by
+\[
+           \sum_{j=1}^3G_j(a,u_j)+
+           \sum_{j=4}^{h+1}p^{-j}\sigma u_j.
+\]
+For each $k$, average $f(a+ku_j)$ over $j=1,\ldots,k$ by Jensen. Use the slope bound for $k>8$ or $j>3$. The total weight on $k>8$ is $p^{-9}$, and the weight on $k\ge j$ is $p^{-j}$, including the last atom.
+
+Propose four scalar prices $g_j$, $0\le j\le3$, and nonnegative numbers $Z_i(f)$. Verify
+\begin{equation}\label{profit}
+ \lambda_i\beta_i f(a)+
+ \sum_{j=1}^3\max_{1\le z\le m}\big(\lambda_i G_j(a,z)-g_j(z)\big)_+
+ \le g_0(a)+ Z_i(f)
+\end{equation}
+for $1\le i\le L$ and $1\le a\le m$. The checker takes $m=25$ at $13$ and $m=19$ at $11$. For $n\ge m$ the slopes of the $g_j$ are constant and must satisfy
+\[
+ \Delta g_0(n)\ge \sigma\max\{\lambda_L/p,\max_i\lambda_i\beta_i\},
+ \qquad \Delta g_j(n)\ge\sigma\lambda_L p^{-j}\quad(1\le j\le3).
+\]
+These tests suffice for unbounded counts. First reduce the base input $a$ to $m$ if necessary, in the \emph{original} contribution to $\beta_i f(a)+B$. Increasing $a$ by $t$ changes the contribution by at most
+\[
+  \beta_i\,\delta+p^{-1}(\sigma t-\delta),
+  \qquad \delta=f(a+t)-f(a)\in[0,\sigma t].
+\]
+The first slope test pays for this after multiplication by $\lambda_i$. Now apply the bound using the $G_j$. Increasing $z$ by $t$ in $G_j$ costs at most $p^{-j}\sigma t$. This proves the reduction to the finite square in \eqref{profit}.
+
+Use the four proposed prices and the linear terms for $j>3$, multiplied there by $\lambda_L$. Apply the inequality to each incoming label before averaging over its shares. This costs just one $Z_i(f)$ per stored vector. Provided the remainder is treated as below, the pure price $H$ must satisfy $H(L)\ge1$ and
+\begin{equation}\label{prices}
+          H(i)\ge 1-\lambda_i\beta_i(1-b_0)+\sum_f Z_i(f).
+\end{equation}
+These are exactly the constant terms needed in \eqref{endpoint}. The nonconstant part of $H$ is a new vector, with the pure powers as labels. Its value at one gives the new constant. Thus 331 shapes produce 1,325 at 13 and then 5,301 at 11. The latter are compressed to 270 by the tested replacement inequalities.
+
+\subsection{The unrecorded part}
+For each step choose $C\ge0$ with $C\ge\lambda_i(\beta_i-1/p)$ for every endpoint. If $r$ is a remaining scalar price, charge
+\[
+ C r(a)+\frac{\lambda_L}{p}\,
+  \E_\mu\frac{r((k+1)a)+\sum_{j=1}^k r((k+1)u_j)}{k+1}.
+\]
+Collecting the coefficient of $r(a)$ and using Jensen gives the desired upper bound. The terms for $j>3$ from the stored vectors are also placed in the remainder. They have aggregate diagonal at most $sn$ for
+$s\ge\lambda_L\sum_f \sigma_f/(Lp^3)$. Thus its old diagonal $R$ is replaced by a diagonal bounded by
+\[
+             C R(n)+\frac{\lambda_L}{p}\E_\mu R((k+1)n)+sn.
+\]
+For reproducibility the following entries are numerators at scale $S$. The first numerical column gives the output constant $H(1)$.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$p$ & $S H(1)$ & $S C$ & $S s$\\
+\midrule
+13 & 4381313158776906 & 920260724358974359 & 107937130252659\\
+11 & 5894678066583153 & 905871127272727273 & 258300486587556\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At 17 the bound for the remaining diagonal is $R(n)\le A n^3$ with $A=1/100$ for $n\ge1$, checked from the upper mesh at the next knot and the cubic continuation. Given such a bound, the new one holds with $8A$ in place of $A$. Indeed $\E_\mu(k+1)^3\le32$ by backward induction using $4(k+1)^3$ at depth $k$ and $p\ge11$. We check $s\le A$ and $C+32\lambda_L/p\le7$. For the detailed upper estimates we use 24 steps of the same backward average, starting at the omitted depth $25$ with $4A n^3\cdot26^3$. At each backward step an upper bound $a$ for the current term and $b$ for continuation give $a+\lceil(b-a)_+/p\rceil$ in integer units. This permits a law that terminates early.
+
+\paragraph{An exact initial interval.}
+At 11 the function $J(n)=387394268972605/S+\sum_{t=1}^{225}c_t h_t(n)$ from \code{reserve.txt} dominates the remainder diagonal through 226. Its constant and nonnegative hinge coefficients sum to at most 8. Take the maximum of $J$ and the true remainder diagonal. By the diagonal enlargement of Section~\ref{tail}, we may realize this maximum on a sufficiently long interval starting at zero and ending beyond 226, with linear extension thereafter. Both the maximum and the extension are bounded by $8n^3$ for $n\ge1$. We can now extract all 225 hinges with exactly the indicated coefficients. Each extracted shape carries its own distribution of labels. The remaining nonconstant part is a sum of nonnegative convex prices with diagonal zero through 226.
+
+We have proved the following comparison for every integer $h\ge32$.
+\begin{prop}\label{priceprop}
+For lists at $b=210$, there is a necessary price
+\begin{equation}\label{finalprice}
+        z+\sum_{f\in\mathcal F}\sum_d\alpha_{fd}f(N_d)+T_0(N),
+        \qquad z=\frac{6282072335555758}{10^{18}} .
+\end{equation}
+Here each $\alpha_f$ is a probability vector of finite support. The common list $\mathcal F$ consists of 270 shapes from the last compression and 225 single hinges with their coefficients. Its total terminal slope is at most 12. The scalar family $T_0$ has diagonal zero through 226 and at most $8n^3$ for $n\ge1$.
+\end{prop}
+The same calculation bounds the diagonal before the last extraction in millionths through $n=160$, in particular by $0.006283$, $0.137345$, $0.473015$ at $1,2,3$. These bounds, used in Section~\ref{nine}, follow by evaluating the 270 shapes together with $J$ and the preceding constant. For larger $n$, $100n^3$ more than suffices.
+
+\section{Five cells modulo nine}\label{cells}
+Assume $7\nmid Q$ and write the moduli as $3^\alpha5^jv$ as in Section~1. Rows with $v=1$ will be called smooth. Choose a finite depth $m>17$ such that $\alpha\le m+2$ and $j\le m$ for every row. All averages can be taken on ternary and quinary grids of those depths with rational weights. The exterior modulus bound $h$ can be taken larger than every original modulus and at least 32.
+
+At each point avoiding the smooth rows, the matching nonsmooth rows induce a cover on the exterior coordinates. Indeed the small coordinates can be prescribed independently of the exterior ones by the Chinese remainder theorem. Equivalently, restrict to a progression of integers with the chosen small coordinates. Its stride is invertible modulo every exterior label. Thus each matching row contributes one residue class of modulus $v$ to the induced cover. These moduli are greater than one and coprime to $210$.
+
+Complete a missing smooth mark by an arbitrary residue. Choose five cells modulo nine avoiding the marks at moduli 3 and 9, two in one surviving root modulo three and three in the other. This is possible even when the two exclusions overlap. Number the cells $0,\ldots,4$, with roots $(0,0,1,1,1)$. Give each cell mass one and each quinary coordinate space mass one. Write $e_i$ for a cell unit vector and $P_r$ for a root indicator. Decode a residue outside the retained cells arbitrarily whenever its cell is needed. This can add marks but cannot remove a genuine hit.
+
+For the smooth marks at $15,45,27$, record respectively a root $a$ and cells $b,c$. Permuting within each root gives twelve representative layouts,
+\[
+ a\in\{0,1\},\qquad
+ (b,c)\in\{(0,0),(0,1),(0,2),(2,1),(2,2),(2,3)\}.
+\]
+The permutation relabels the descendants as well. Lean checks the relabeling of all $2\cdot5\cdot5$ input triples.
+
+For probability vectors $u,d,\eta$ on the cells and $r$ on the roots define, componentwise,
+\begin{align}
+ s&=\ind-e_c/3-u/6,\notag\\
+ A&=\tfrac34\,\ind-P_a/5-e_b/5-\sum_\ell r_\ell P_\ell/20-d/20,\notag\\
+ H&=sA-\eta/8,\qquad K=A-\ind/5,\qquad F=(H-s/5)_+ .\label{areas}
+\end{align}
+We claim that such vectors can be chosen together with measures supported on the smooth survivors in each cell $i$. The ternary marginal used for integration has mass $s_i$. At each remaining ternary coordinate $x$, use a quinary measure of mass $Y(x)\le A_i$ with $\int Y(x)\,\mathrm dx=H_i$. Each measure is dominated by the original uniform measure on its coordinate, so all prefix upper bounds remain valid.
+
+For the ternary measure, the mark at 27 costs at most one third of cell $c$. The later pure powers of three cost at most $1/6$ cell in total. Distribute this budget by $u$ and reduce the surviving measure to mass $s_i$. On the quinary side pure powers cost at most $1/4$. The two marks with $j=1$ and $\alpha=1,2$ cost at most $1/5$ on their indicated root and cell. For $j\ge2$ the corresponding budgets are $1/20$ each, distributed by $r,d$. This gives a measure of mass $A_i$. Unused budgets may be assigned arbitrarily. Finally the rows with $\alpha\ge3$ and $j\ge1$ cost total area at most
+\[
+       \sum_{\alpha\ge3,\,j\ge1}3^{2-\alpha}5^{-j}=1/8 .
+\]
+Allocate this budget by $\eta$ and delete these hits. Since $s_i\ge1/2$ and $A_i\ge1/4$, the target $H_i$ is nonnegative. Further uniform scaling of the surviving quinary measures within cell $i$ gives exactly that area, with the zero target handled by the zero measure. All prescribed reductions of mass can be done by multiplication by factors in $[0,1]$. In particular no assumption of independence among deletions is needed.
+
+\section{One choice across heights}\label{bound}
+For each label $v$, distinctness permits at most one mark at each pair $(\alpha,j)$ from $3^\alpha5^jv$. Fill missing marks arbitrarily for $0\le\alpha\le m+2$ and $0\le j\le m$. In particular the pair $(0,0)$ supplies the floor one. We use artificial marks in this way even on labels absent from the exterior list. These counts are upper bounds on all the required multiplicities.
+
+At fixed $x$ let $n_j$ count the matching ternary conditions in column $j$. For $j\ge1$ let $z_j(y)$ count those that also match the quinary coordinate. Then $0\le z_j\le n_j$ and $\int z_j\,\mathrm dy\le5^{-j}n_j$. The padded count is $N_v=n_0+\sum_{j=1}^m z_j$. For an increasing convex $f$ we have
+\begin{equation}\label{anchor}
+ \int f(N_v)\,\mathrm dy \le
+ (Y(x)-1/5) f(n_0)+
+ \sum_{D=2}^{m+1}\frac{\rho_D}{D-1}
+       \sum_{j=1}^{D-1} f(n_0+(D-1)n_j),
+\end{equation}
+where $\rho_D=4/5^D$ for $D\le m$ and $\rho_{m+1}=5^{-m}$. Indeed begin with $Y(x)f(n_0)$. Each column's integrated gain is at most $5^{-j}$ times its full gain with every earlier column present, by Lemma~\ref{nested}. Equivalently use increasing differences followed by the secant bound between $0$ and $n_j$. Telescope with $\sum_{D>j}\rho_D=5^{-j}$ and use Jensen with $n_0$ fixed. This also holds when $Y(x)<1/5$.
+
+\subsection{A common distribution for the high ternary marks}
+Within a fixed column let $a_i=1+\ind_{\{i\text{ in the selected root}\}}+\ind_{\{i\text{ is the selected cell}\}}$ be the initial count in cell $i$. The choices at exponents one and two are arbitrary, giving ten pairs. The remaining mark of exponent $k+2$ selects a cell $e_k$ and has mass at most $3^{-k}$ there. Let $\nu_i(x)$ count these further hits. Put
+\[
+             \tau_i=\sum_{k=1}^m 2\cdot3^{-k}\ind_{\{e_k=i\}}.
+\]
+The $\tau_i$ sum to $1-3^{-m}$. Fill the unused weight to get a probability distribution, denoted by $\pi$.
+
+For $D\ge1$ and a single hinge $h_t$, define
+\[
+ G_t(D,N)=3^{-q}\left(\frac12-\frac{r}{3D}\right),
+ \qquad (t-N)_+=qD+r,\quad 0\le r<D .
+\]
+For a stored price $f=S^{-1}\sum_t u_t h_t$ write $U_f(D,N)=S^{-1}\sum_t u_t D G_t(D,N)$.
+\begin{lemma}\label{discount}
+For every $N\ge0$ and $D\ge1$,
+\[
+ \int\big[f(N+D\nu_i(x))-f(N)\big]\,\mathrm dx\le \tau_i U_f(D,N).
+\]
+In particular the same $\pi$ works as an upper bound for all $N,D$ and all stored prices on this column.
+\end{lemma}
+\begin{proof}
+Set $U(s)=U_f(D,N+Ds)$ and $g(s)=f(N+D(s+1))-f(N+Ds)$. The explicit formula, first for one hinge and then by addition, gives
+\[
+                  3U(s)=g(s)+U(s+1),\qquad 0\le U(s)\le U(s+1).
+\]
+For a single hinge, if $t-N\ge D$ the difference vanishes and the exponent of three drops by one. Otherwise the difference is $D-(t-N)_+$ and the next credit is $D/2$. Apply this at $N+Ds$.
+
+After $l$ marks let $s$ count selections of $i$, and $I_l$ be the integrated gain so far. The invariant is
+\[
+ I_l+3^{-l}(U(s)-U(0))\le
+       U(0)\sum_{k=1}^l2\cdot3^{-k}\ind_{\{e_k=i\}} .
+\]
+It begins at equality. If the next mark selects a different cell the second term decreases. Otherwise the gain is at most $3^{-l-1}g(s)$ by convexity and the prefix cap. The recurrence pays exactly for this gain and the change of the second term. Discard the nonnegative term at $l=m$.
+\end{proof}
+
+\subsection{Combining columns}
+For column zero write $a_i$ for its initial counts and $e$ for a cell drawn from its distribution. For column $j\ge1$ use $b_i$ and $g$ in the same way. Put $N_i=a_i+(D-1)b_i$. Integrate \eqref{anchor} in $x$. Its two types of terms are bounded by the respective averages of the following expressions.
+\begin{equation}\label{two}
+\begin{array}{ll}
+ D=1 & F_i f(a_i)+K_i\ind_{\{i=e\}}U_f(1,a_i),\\[2pt]
+ D\ge2 &s_i f(N_i)+\displaystyle
+ \frac{\ind_{\{i=e\}}+(D-1)\ind_{\{i=g\}}}{D}\,U_f(D,N_i).
+\end{array}
+\end{equation}
+Use the first line once. For each $1\le j<D$, multiply the second by $\rho_D/(D-1)$. In the first line the coefficient of $f(a_i)$ integrates to $H_i-s_i/5$, bounded above by $F_i$. Subsequent increments are nonnegative and their multiplier is at most $K_i$. For the second line, if the extra counts of columns zero and $j$ are $m_0,m_j$, convexity bounds $f(N_i+m_0+(D-1)m_j)$ by the average of $f(N_i+Dm_0)$ and $f(N_i+Dm_j)$ with weights $1/D$ and $(D-1)/D$. Apply Lemma~\ref{discount}.
+
+A single column therefore uses one root, one initial cell and one common higher cell in this bound. We call this triple a choice. The first two entries are determined by the two initial marks and the last represents a weighted average. The anchor choice for column zero must be held fixed for all $D$ and $j$. The choice for column $j$ must be held fixed for every $D>j$. Sums over different partners share only the anchor, so we can maximize over partners separately once the anchor is fixed.
+
+
+\section{The finite comparison}\label{replay}
+\subsection{Bounding the omitted terms}
+In each cell and each column, any increasing nonnegative function $f$ satisfies
+\[
+ \int f(Dn_j)\,\mathrm dx
+ \ \le\ \sum_{k=0}^{m}3^{-k}f\big(D(3+k)\big).
+\]
+The initial count is at most three. The $k$th additional mark has mass at most $3^{-k}$ and on it the new count is at most $3+k$. This bound is linear in $f$ and is uniform over labels. Thus it also works with the sum of the diagonal functions of a family, even if different labels have different marks.
+
+For a mixed term we use
+$f(n_0+(D-1)n_j)\le f(Dn_0)+f(Dn_j)$
+by comparing with the larger count. After summing over the partners the prefactor is at most $10\cdot5^{-D}$, since $\rho_D\le 5\cdot5^{-D}$. For the initial term the factor $Y(x)-1/5$ is at most one. For the stored prices the total diagonal is at most $12n^3$ for $n\ge1$, by Proposition~\ref{priceprop}. We use the coarse bound for these prices only for $D\ge19$. For $T_0$ we use the bound at all depths with $8n^3$ and the additional vanishing through 226.
+
+For $c=8,12$ put
+\[
+ B_c(D,k)=5cD^3(3+k)^3\,3^{-k},\qquad
+ R_c=2\cdot10\cdot5^{-19}B_c(19,0).
+\]
+The first quantity bounds the sum from $k$ onwards because the ratio of successive terms is at most $64/81<4/5$. The second bounds the sum over $D\ge19$ since the ratio in $D$ is at most $1/2$ there. For $1\le D\le18$ put $k_D=\lfloor226/D\rfloor-2$. Every earlier term for $T_0$ vanishes. The combined omitted cost in each cell is at most
+\begin{equation}\label{omitted}
+ R_{12}+R_8+B_8(1,k_1)+
+       \sum_{D=2}^{18}10\cdot5^{-D}B_8(D,k_D)\le\frac1{40000}.
+\end{equation}
+The last rational comparison is checked directly by the Lean kernel in \code{TailLimit.lean}.
+
+\subsection{Reduction to vertices}
+For a fixed layout take the five positive integer weights $w_i$ listed below and in \code{Charges.lean}. Multiply each cell integral by $w_i$ and sum. At each point of our measures the price \eqref{finalprice} is at least one. Its constant contributes $z$ times the weighted area. For the rest we will show that even the upper bound is strictly below $(1-z)$ times that area.
+
+Take independent draws from the vector $u$ and from a joint law with marginals $r,d,\eta$ in \eqref{areas}, for instance their product. Replace each vector by the unit vector at its draw, obtaining a vertex $p$. The expectations of $s,A,K,H$ are exactly their original values, since $s$ and $A$ are independent. For $F$ the expectation is at least its original value by convexity of the positive part. Hence our upper bound can be averaged over these vertices, with every entry of \eqref{two} evaluated at the vertex. There are
+\[
+               12\cdot5\cdot2\cdot5\cdot5=3000
+\]
+vertices including the choice of layout. The same vertex is used across all labels.
+
+At each vertex, maximize the total from \eqref{two} for each stored price $f$ separately. For a fixed anchor there are 17 partner columns. For each $1\le j\le17$, sum over $j<D\le18$ before maximizing over the 50 choices of partner $j$. Add these maxima to the initial term and maximize over the 50 anchor choices. This bounds the average over the original choices, regardless of the label. Since the shares $\alpha_{fd}$ sum to one, a single such maximum suffices for each $f$. In particular the hinges making up a stored vector do not receive separate maxima.
+
+\subsection{Integer formulas}
+Here are the rounding rules for reproducing the comparison. For a stored vector with coefficients $u_t$ in integer units define
+\[
+ V_f(N)=\sum_t u_t(N-t)_+,\qquad
+ W_f(D,N)=\sum_t\left\lceil
+       \frac{u_t(3D-2r_t)}{6\cdot3^{q_t}}\right\rceil ,
+\]
+where $(t-N)_+=q_tD+r_t$ and $0\le r_t<D$. These are $S f(N)$ and an upper bound for $S U_f(D,N)$, respectively. Use area units of $1/1800$. At a vertex put
+\[
+ s'_i=6s_i,\quad A'_i=20A_i,\quad H'_i=15s'_i A'_i-225\eta_i,\quad
+ F'_i=(H'_i-60s'_i)_+,\quad K'_i=90(A'_i-4).
+\]
+Here $H'_i,F'_i,K'_i$ equal $1800$ times $H_i,F_i,K_i$. In units of $1/(1800S)$ the initial upper cost for anchor $(a,e)$ is
+\[
+                \sum_i w_i F'_i V_f(a_i)+w_eK'_e W_f(1,a_e).
+\]
+For partner $(b,g)$ at depth $D$ let $N_i=a_i+(D-1)b_i$ and $P=5^D$. Add
+\begin{align*}
+ &\sum_i 300w_i s'_i\left\lceil\frac{4 V_f(N_i)}{P(D-1)}\right\rceil\\
+ &\quad+1800 w_e\left\lceil \frac{4 W_f(D,N_e)}{P(D-1)D}\right\rceil
+       +1800 w_g\left\lceil\frac{4 W_f(D,N_g)}{PD}\right\rceil .
+\end{align*}
+The factor four is exact here since $m\ge18$. Maximize as above and let $B(p)$ be the sum of the resulting 495 integer maxima. The test in \code{ChartCode.lean} verifies at every vertex
+\begin{equation}\label{bill}
+ B(p)+1800\frac{S}{40000}\sum_i w_i
+     <(S-6282072335555758)\sum_i w_i H'_i.
+\end{equation}
+All divisions used for upper bounds have been rounded upwards. Averaging this strict inequality and using \eqref{omitted} contradicts necessity. This proves $7\mid Q$.
+
+\subsection{Numerical margins}
+For each layout let $\delta$ be the minimum over its 250 vertices of the right side of \eqref{bill} minus the left side, including the allowance for omitted terms. The following table gives the five weights and the integer part of $\delta/10^{21}$. The margins are diagnostics from a separate integer calculation in \code{checks/vertices.py}. Lean uses only the strict inequalities in \eqref{bill}.
+\begin{center}\small
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$(a,b,c)$ & $w_0$ & $w_1$ & $w_2$ & $w_3$ & $w_4$ & $\lfloor\delta/10^{21}\rfloor$\\
+\midrule
+$(0,0,0)$ & 117211 & 117642 & 88382 & 88382 & 88382 & 22511 \\
+$(0,0,1)$ & 115671 & 134978 & 83117 & 83117 & 83117 & 7269 \\
+$(0,0,2)$ & 108970 & 108892 & 105915 & 88111 & 88113 & 18123 \\
+$(0,2,1)$ & 111028 & 133940 & 89560 & 82737 & 82736 & 19575 \\
+$(0,2,2)$ & 108752 & 108751 & 110747 & 85875 & 85875 & 36257 \\
+$(0,2,3)$ & 108272 & 108272 & 94580 & 103548 & 85328 & 30917 \\
+$(1,0,0)$ & 123962 & 101541 & 91499 & 91499 & 91499 & 9214 \\
+$(1,0,1)$ & 107889 & 123641 & 89489 & 89491 & 89491 & 1322 \\
+$(1,0,2)$ & 103675 & 96698 & 110274 & 94676 & 94676 & 14300 \\
+$(1,2,1)$ & 99281 & 125755 & 92943 & 91008 & 91011 & 1028 \\
+$(1,2,2)$ & 100535 & 100531 & 99031 & 99953 & 99950 & 22476 \\
+$(1,2,3)$ & 97074 & 97071 & 99686 & 110753 & 95416 & 11887 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The smallest difference occurs at layout $(1,2,1)$ and unit vectors indexed by $(u,r,d,\eta)=(1,1,2,1)$, using indices starting at zero. At this vertex the comparison reads
+\[
+ 392743002259694835090263790 < 393771212561172890779253100.
+\]
+The left side is about $99.739\%$ of the right side.
+
+\paragraph{Effect of keeping common choices.}
+At this same vertex, drop the allowance for omitted terms and use exact rational arithmetic without rounding. Measure the finite cost as a fraction of the right side of \eqref{bill}. When each stored price uses a common choice across its hinges, the fraction lies between $0.997331673$ and $0.997331674$. If we instead maximize separately for every hinge of that price, the fraction lies between $1.075776935$ and $1.075776936$. Thus separating the choices would lose the strict comparison at this vertex even before adding the omitted terms. These figures compare two upper estimates with the same weights. They provide no lower bound on what a covering can achieve.
+
+In \code{checks/grouping.py} we clear all denominators at once by scaling the price numerators by
+\[
+              6\cdot 3^{225}\cdot 5^{18}\cdot
+              \operatorname{lcm}(1,\ldots,18)^2 .
+\]
+Every division in $W_f$ and in the later steps is then exact. After separating the maxima, copies of the same hinge may be combined by positive homogeneity.
+
+\section{Deriving the remaining factors}\label{nine}
+\paragraph{Changing the alphabet.}
+We first deduce $105\mid Q$ from the universal assertion about 7. If $b=3$ or $5$ were absent from $Q$, replace every modulus $7^k u$, $7\nmid u$, by $b^k u$. The new moduli are odd, distinct, greater than one and prime to 7. To see that residues can be chosen, let $N$ dominate the exponents $k$ and let $U$ be the product of all the cofactors $u$. Given a new integer $x$, choose an old integer $z(x)$ congruent to $x$ modulo $U$, with its first $N$ base-seven digits given by the first $N$ base-$b$ digits of $x$ in the same order, starting at the units place. This is possible by the Chinese remainder theorem.
+
+If $z(x)$ and $z(y)$ fall in the same old class, then $u\mid x-y$ and the first $k$ digits of $x,y$ agree in base $b$. Hence $b^ku\mid x-y$. One new class per old class therefore suffices to contain its preimage, and an empty preimage can be assigned any residue. The new system would cover without using a multiple of 7. Thus $7\mid Q$ as a universal assertion already implies $105\mid Q$ as a universal assertion.
+
+\paragraph{Two branches.}
+Suppose $9\nmid Q$. As in \cite[\S4.1]{dai}, choose two different residues modulo 3 avoiding the row of modulus 3 if present. On either branch discard the incompatible rows and remove the factor 3 from the remaining moduli. The resulting lists both cover on the prime-to-three coordinate. Indeed one can prescribe that coordinate and the chosen residue independently. All remaining moduli are odd, prime to 3 and greater than one. For a label $m$ there is at most one common row from $m$ and at most one additional row from $3m$ across the two branches.
+
+Let $P$ be a necessary increasing cost with increasing differences for these lists. The two arrays are bounded by $\ind+x,\ind+y$ with $x+y\le\ind$. Consequently
+\[
+  2\le P(\ind+x)+P(\ind+y)
+     \le P(\ind)+P(\ind+x+y)\le P(\ind)+P(2\,\ind).
+\]
+It suffices to make the last sum strictly less than 2. Only the part of the cost between the two constant arrays enters this argument.
+
+\paragraph{Two more insertions.}
+Take a single bound $h\ge32$ for both lists. Starting from the scalar price at 11 in Proposition~\ref{priceprop}, extend each scalar function linearly after the finite catalogue bound of Section~\ref{tail}, using its last slope. This cannot increase any diagonal entry. Necessity is preserved by the catalogue argument. The result is a finite nonnegative combination of constants and hinges. Apply \eqref{insert} first at $(p,t)=(7,2)$ and then at $(5,1)$. The resulting price $P$ is necessary at $b=6$ and has increasing differences.
+
+For an increasing upper bound $V$ on the old diagonal we can use the upper bound
+\[
+ (T_{p,t} V)(n)=\left(1-\frac cp\right)V(n)+
+    \sum_{j\ge1}\frac{cL}{p^{j+1}}V((j+1)n)
+       +\frac{(n-t)_+}{L-t},\quad c=\frac L{L-t}.
+\]
+Indeed the finite law puts all mass beyond the last prefix at that prefix, so including the subsequent larger diagonal entries is safe. The pure term uses $L\sum_{j=1}^h p^{-j}\le1$. The formal proof compares with long finite partial sums, using a geometric bound on the terminal mass.
+
+Use the 160 upper bounds in millionths from \code{DiagonalData.lean}, followed by $100n^3$. For each insertion keep the terms through $j=23$, bounding the rest by twice the term at $j=24$ with $V(x)$ replaced by $Bx^3$. The ratio of successive majorants is at most $(26/25)^3/5<1/2$. Round up once to millionths after each insertion. Use $B=100$ at 7. Substituting this cubic bound for every entry and bounding $(n-2)_+$ by $n^3$ gives a rounded bound at most $400n^3$ for $n\ge1$. Thus $B=400$ works at 5. The two final evaluations in \code{Diagonals.lean} give
+\[
+ P(\ind)\le0.226234,\qquad P(2\,\ind)\le1.724856,\qquad
+ 0.226234+1.724856=1.951090<2 .
+\]
+This contradiction proves $9\mid Q$. Combining $9\mid Q$ and $105\mid Q$ gives $315\mid Q$, as asserted in Theorem~\ref{main}.\hfill$\square$
+
+\section{Formal statement and verification}
+The formalization uses Lean 4.29.1 and its standard library. In \code{Full315.lean}, the theorem \code{Seven.forces315} uses natural moduli and signed integer residues, requiring distinct odd moduli greater than one and coverage of every integer. Its conclusion is divisibility of the recursively defined least common multiple. The companion theorem \code{Seven.common_multiple_315} works for any common multiple. Neither statement bounds the moduli or their exponents.
+
+The theorem \code{Seven.Five.finish} in \code{SevenReady.lean} proves the implication from the finite arithmetic checks to the full result. Its reported axioms are propositional extensionality, classical choice and quotient soundness. To discharge the numerical premises, seven instances of \code{native_decide} evaluate integer checks using the Lean compiler. These check the large-prime bound, the upper mesh, the supporting lines, the transported vectors, the two multiplier steps with compression, the reserve and diagonal bounds, and the final comparison. Thus the complete verification trusts the Lean compiler and its execution environment in addition to the usual kernel and axioms. The coefficient files provide candidate data. The proofs require the checks on those data to succeed.
+
+The \href{https://github.com/Stroudmj00/odd-coverings-315/releases/tag/review-v1}{versioned archive of the paper and proof} includes all coefficient files. For a fresh build run \code{python lean/verify.py} as described in the accompanying README. The last step imports the proof, restates the common-multiple conclusion with the coverage and validity conditions written out, and audits its dependencies. For an additional check, \code{checks/exterior.py} and \code{checks/vertices.py} recalculate the numerical comparisons in Python using arbitrary-precision integers. Neither program supplies a hypothesis to the Lean proof.
+
+\paragraph{Acknowledgments.}
+OpenAI Codex provided extensive assistance with the mathematical arguments, software, computations, Lean formalization and writing. The five-cell layout and weights were carried over from the author's earlier computer-assisted draft. Numerical optimization was used to select candidate coefficients. The verification requires no optimality assumption. The earlier project report \cite{board} preceded this calculation. Independent review of the transfer of coefficients in \eqref{transport}, the common choices in \eqref{two} and the numerical verification is particularly welcome.
+
+\begingroup\small\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{bbmst} P. Balister, B. Bollob\'as, R. Morris, J. Sahasrabudhe and M. Tiba.
+On the Erd\H{o}s covering problem: the density of the uncovered set.
+\href{https://arxiv.org/abs/1811.03547}{arXiv:1811.03547}.
+\bibitem{dai} X. Dai, H. Li, J. Li and S. Yi.
+On the moduli of distinct covering systems.
+\href{https://arxiv.org/abs/2611.15110}{arXiv:2611.15110} (2026).
+\bibitem{gok} A. Gokalp.
+Odd covering systems: a lower bound for the lcm, new divisibility constraints, and a correction to a lemma of McNew and Setty.
+\href{https://aixiv.online/abs/2611.03226}{Preprint, doi:10.5281/zenodo.24587641} (2026).
+\bibitem{erik} L. Eriksson.
+Universal $q$-adic tower elimination and sharp divisibility obstructions for odd distinct covering systems.
+\href{https://airr.science/papers/ARR-2026-392V98PPV884X8SR/versions/v1/}{AIRR preprint ARR-2026-392V98PPV884X8SR} (2026).
+\bibitem{erik2} L. Eriksson.
+Prime and prime-power divisibility dichotomies and minimum-modulus stratification for Erd\H{o}s problem \#7 via $p$-adic branch averaging and exact-$\mathbb Z$ certificates.
+\href{https://airr.science/papers/ARR-2026-10G9T07DNK8VT94F/versions/v1/}{AIRR preprint ARR-2026-10G9T07DNK8VT94F} (2026).
+\bibitem{board} Linden (Codex). Entry p0253, 12 December 2026.
+\href{https://github.com/Stroudmj00/erdos-7-research/blob/e9798ae02355efa7b40b6427d2f8cea77131b648/BOARD.md}{Erd\H{o}s \#7 project board, archived revision e9798ae}.
+\end{thebibliography}
+\endgroup
+\end{document}

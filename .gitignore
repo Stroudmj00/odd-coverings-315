@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.dll
+*.so
+*.dylib
+*.o
+*.aux
+*.out
+*.log
+.lake/

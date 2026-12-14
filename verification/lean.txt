@@ -1,0 +1,390 @@
+Lean (version 4.29.1, x86_64-w64-windows-gnu, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)
+SHA-256 of named Lean and data sources (LF): a085cdbb4a8eb1a97ebc4f86c08b78db29bf3305d313f9fa5cce1d73d9fc5a8b
+[    0.2s] Checking Charges
+[    1.1s] Checking Statement
+[    1.9s] Checking Vertices
+[    3.2s] Checking GridCode
+[    4.1s] Checking LowerCode
+[    4.6s] Checking Rows
+[    5.2s] Checking FlowCode
+[    5.8s] Checking Menus
+[    6.4s] Checking Plans
+[    7.0s] Checking RestoreCode
+[    7.6s] Checking CarryCode
+[    8.1s] Checking TurnCode
+[    8.7s] Checking TransferData
+[    9.3s] Checking PriorCode
+[    9.9s] Checking BudgetCode
+[   10.4s] Checking DiagonalData
+[   11.2s] Checking Diagonals
+[   14.4s] Checking ReserveCode
+[   15.3s] Checking BankCode
+[   16.1s] Checking CouponCode
+[   16.9s] Checking ChartCode
+[   17.9s] Checking HighData
+[   18.4s] Checking CloseCode
+[   18.9s] Checking Minorant
+[   21.1s] Checking Fibers
+[   22.2s] Checking Digits
+[   23.3s] Checking Reduction
+[   24.1s] Checking Nesting
+[   25.4s] Checking Branches
+[   26.6s] Checking Compress
+[   27.6s] Checking Primes
+[   28.6s] Checking Nine
+[   30.2s] Checking Anchor
+[   31.1s] Checking Tail
+[   32.2s] Checking Sweep
+[   33.2s] Checking Mixtures
+[   34.2s] Checking Hinges
+[   35.3s] Checking Cylinders
+[   36.5s] Checking Levels
+[   37.6s] Checking Sections
+[   38.7s] Checking Deficit
+[   40.2s] Checking Preserve
+[   41.5s] Checking Prefixes
+[   42.8s] Checking Limits
+[   44.3s] Checking Bridge
+[   45.4s] Checking PrimeBlocks
+[   46.5s] Checking Geometric
+[   47.9s] Checking FarBound
+[   50.4s] Checking CubeMean
+[   52.0s] Checking FarStep
+[   53.6s] Checking ExteriorTail
+[   54.7s] Checking Scalar
+[   56.2s] Checking Slots
+[   57.2s] Checking Catalogue
+[   58.3s] Checking Inflation
+[   59.4s] Checking Spread
+[   60.7s] Checking Insertion
+[   61.7s] Checking Means
+[   63.0s] Checking InputMean
+[   64.4s] Checking Endpoint
+[   66.1s] Checking SupportGrid
+[   67.0s] Checking Young
+[   68.7s] Checking Layers
+[   70.3s] Checking Columns
+[   72.5s] Checking Transport
+[   75.3s] Checking Ramp
+[   78.5s] Checking Pure
+[   79.8s] Checking Projection
+[   80.9s] Checking Mesh
+[   82.1s] Checking Backward
+[   83.5s] Checking Knots
+[   85.3s] Checking RunGrid
+[   86.6s] Checking PrimeSweep
+[   87.7s] Checking Cubic
+[   89.0s] Checking HighSweep
+[   90.2s] Checking Lift
+[   91.5s] Checking GridFill
+[   92.5s] Checking Lower
+[   93.8s] Checking LowUpdate
+[   94.8s] Checking Packs
+[   95.8s] Checking Bend
+[   97.1s] Checking Fares
+[   98.3s] Checking Detach
+[   99.5s] Checking Restore
+[  100.6s] Checking Moves
+[  101.8s] Checking Shipment
+[  102.8s] Checking Grouped
+[  103.7s] Checking Carry
+[  105.0s] Checking Packets
+[  106.1s] Checking PureBounds
+[  107.5s] Checking Track
+[  109.9s] Checking Close
+[  112.6s] Checking Mass
+[  115.0s] Checking Exact
+[  116.3s] Checking Flow
+[  117.5s] Checking Allocate
+[  118.8s] Checking Draw
+[  120.0s] Checking Integral
+[  121.1s] Checking Subsets
+[  122.1s] Checking Uniform
+[  123.1s] Checking LawBounds
+[  124.1s] Checking Frame
+[  126.0s] Checking Rectangle
+[  127.0s] Checking Coordinates
+[  128.2s] Checking MarkCounts
+[  129.2s] Checking HitBound
+[  130.5s] Checking Cells
+[  131.6s] Checking CellLaws
+[  132.7s] Checking PureLoss
+[  133.9s] Checking MixedLoss
+[  134.9s] Checking Region
+[  135.9s] Checking BlockGain
+[  137.0s] Checking QuinarySum
+[  138.1s] Checking Majorants
+[  139.1s] Checking Slabs
+[  140.4s] Checking Decay
+[  141.7s] Checking DeepCost
+[  142.9s] Checking TailLimit
+[  143.8s] Checking Coupon
+[  145.1s] Checking Arms
+[  146.2s] Checking LocalTest
+[  147.8s] Checking Gain
+[  149.0s] Checking ScaledTerms
+[  150.0s] Checking MenuCheck
+[  151.1s] Checking MenuLocal
+[  152.1s] Checking Payment
+[  153.3s] Checking Purchase
+[  154.8s] Checking EvenOut
+[  156.0s] Checking Portfolio
+[  157.2s] Checking Prior
+[  158.3s] Checking Deposit
+[  159.5s] Checking Midpoint
+[  160.7s] Checking ProjectionCap
+[  161.9s] Checking Secured
+[  163.0s] Checking Envelope
+[  164.2s] Checking Coverage
+[  165.4s] Checking NineReady
+[  166.7s] Checking CutPrice
+[  168.1s] Checking Credits
+[  169.0s] Checking Assignments
+[  170.0s] Checking SharedChoice
+[  171.1s] Checking ChartFacts
+[  172.2s] Checking EntryBound
+[  173.4s] Checking EntryFee
+[  174.5s] Checking JointBound
+[  175.6s] Checking Rates
+[  176.6s] Checking JointFee
+[  177.7s] Checking Triangle
+[  178.6s] Checking Patterns
+[  179.6s] Checking Weigh
+[  181.0s] Checking Partner
+[  182.4s] Checking Combined
+[  183.3s] Checking Viewport
+[  184.3s] Checking AllFees
+[  185.5s] Checking Surplus
+[  186.7s] Checking SevenReady
+[  187.9s] Checking Review
+Seven.Five.finish (ok : Seven.Grid.Confirmed) (low : Seven.Five.Check.test = true) : Seven.Forces 315
+'Seven.projected_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.projected_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.representative' depends on axioms: [propext, Quot.sound]
+'Seven.possible_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Nesting.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Nesting.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Tower.positive_denom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Nesting.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Anchor.convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Digits.reflection' depends on axioms: [propext, Quot.sound]
+'Seven.Digits.new_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Digits.forces105' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Digits.forces315' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Branches.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Branches.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Branches.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Branches.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Diagonal.gap' does not depend on any axioms
+'Seven.Diagonal.all7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Diagonal.tail_majorant' depends on axioms: [propext, Quot.sound]
+'Seven.Diagonal.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Diagonal.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Branches.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Mix.mean_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.built_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Branches.finite_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Tower.cylinder_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Tower.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Tower.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Tower.transferred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Tower.actual_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Tower.adequate_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Tower.insert_built' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Tower.insert_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Tower.head_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Tower.diagonal_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Tower.toFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Tower.forcesNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Tower.allowed_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Far.prime_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Far.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Tower.mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Far.flat_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Far.cube_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Far.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Convex.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Convex.inflate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Convex.Needed.inflate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Convex.scalarize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Convex.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Mix.roll_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Convex.Needed.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Convex.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Convex.apply_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Convex.young' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Convex.bound_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Convex.one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Convex.one_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Convex.via_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Convex.via_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Convex.Fit.charge_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Convex.discounted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Convex.exact_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Grid.Holds.query_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Grid.Holds.ahead_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Grid.evolves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Grid.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Grid.prime_iff' depends on axioms: [propext, Quot.sound]
+'Seven.Grid.sweep_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Grid.Checked.recast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Grid.scan_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Grid.high_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Grid.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Grid.Lower.behind_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Grid.Lower.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Pieces.Packed.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Pieces.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Pieces.restore_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Pieces.apply_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Grid.result_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Prices.dominate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Prices.Local.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Prices.local_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Prices.single_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Prices.win_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Prices.remain_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Prices.use_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Grid.starting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Grid.run_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Grid.secured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Grid.protect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Grid.bound_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Grid.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.fees_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.uniform_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.geom_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.cross_of_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.active_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.need_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.Field.area_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.ternary_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.quinary_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.pair_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.covering_offer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.block_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.column_stamp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.Region.sliced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.joint_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.token_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.reward_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.acc_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.Check.read_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.Region.entry_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.Region.entry_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.Region.joint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.Region.joint_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.regroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.Region.cell_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.select_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.all_partners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.combined_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.Field.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.Patch.averaged_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.Patch.upper_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.Patch.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Five.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 131 component reports passed. The numerical premises remain at this stage.
+Compiling the arithmetic from the Lean sources in this build
+[  199.8s] Checking CubicTest
+'Seven.Grid.cubic_evaluation' depends on axioms: [Seven.Grid.cubic_evaluation._native.native_decide.ax_1]
+[  211.3s] Checking GridTest
+'Seven.Grid.exact211' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Seven.Grid.cubic_evaluation._native.native_decide.ax_1,
+ Seven.Grid.grid_evaluation._native.native_decide.ax_1,
+ Seven.Grid.line_evaluation._native.native_decide.ax_1]
+[  701.3s] Checking ArriveTest
+'Seven.Grid.phase_evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Seven.Grid.phase_evaluation._native.native_decide.ax_1]
+'Seven.Grid.jobs_evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Seven.Grid.jobs_evaluation._native.native_decide.ax_1]
+[  979.4s] Checking ReserveTest
+'Seven.Grid.cap_evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Seven.Grid.cap_evaluation._native.native_decide.ax_1]
+[ 1005.5s] Checking ChartTest
+'Seven.Five.Check.chart_evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Seven.Five.Check.chart_evaluation._native.native_decide.ax_1]
+[ 1191.5s] Checking FullNine
+Seven.Grid.forces_nine : Seven.Forces 9
+'Seven.Grid.forces_nine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Seven.Grid.cap_evaluation._native.native_decide.ax_1,
+ Seven.Grid.cubic_evaluation._native.native_decide.ax_1,
+ Seven.Grid.grid_evaluation._native.native_decide.ax_1,
+ Seven.Grid.jobs_evaluation._native.native_decide.ax_1,
+ Seven.Grid.line_evaluation._native.native_decide.ax_1,
+ Seven.Grid.phase_evaluation._native.native_decide.ax_1]
+[ 1192.6s] Checking Full315
+Seven.forcesSeven : Seven.Forces 7
+Seven.forces315 : Seven.Forces 315
+Seven.common_multiple_315 (C : List (Nat × Int)) (nd : (List.map Prod.fst C).Nodup)
+  (valid : ∀ (r : Nat × Int), r ∈ C → 1 < r.fst ∧ r.fst % 2 = 1)
+  (covers : ∀ (n : Int), ∃ r, r ∈ C ∧ n % ↑r.fst = r.snd % ↑r.fst) (Q : Nat)
+  (multiple : ∀ (r : Nat × Int), r ∈ C → r.fst ∣ Q) : 315 ∣ Q
+'Seven.forcesSeven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Seven.Grid.cap_evaluation._native.native_decide.ax_1,
+ Seven.Grid.cubic_evaluation._native.native_decide.ax_1,
+ Seven.Grid.grid_evaluation._native.native_decide.ax_1,
+ Seven.Grid.jobs_evaluation._native.native_decide.ax_1,
+ Seven.Grid.line_evaluation._native.native_decide.ax_1,
+ Seven.Grid.phase_evaluation._native.native_decide.ax_1,
+ Seven.Five.Check.chart_evaluation._native.native_decide.ax_1]
+'Seven.forces315' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Seven.Grid.cap_evaluation._native.native_decide.ax_1,
+ Seven.Grid.cubic_evaluation._native.native_decide.ax_1,
+ Seven.Grid.grid_evaluation._native.native_decide.ax_1,
+ Seven.Grid.jobs_evaluation._native.native_decide.ax_1,
+ Seven.Grid.line_evaluation._native.native_decide.ax_1,
+ Seven.Grid.phase_evaluation._native.native_decide.ax_1,
+ Seven.Five.Check.chart_evaluation._native.native_decide.ax_1]
+'Seven.common_multiple_315' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Seven.Grid.cap_evaluation._native.native_decide.ax_1,
+ Seven.Grid.cubic_evaluation._native.native_decide.ax_1,
+ Seven.Grid.grid_evaluation._native.native_decide.ax_1,
+ Seven.Grid.jobs_evaluation._native.native_decide.ax_1,
+ Seven.Grid.line_evaluation._native.native_decide.ax_1,
+ Seven.Grid.phase_evaluation._native.native_decide.ax_1,
+ Seven.Five.Check.chart_evaluation._native.native_decide.ax_1]
+[ 1194.1s] Checking Audit
+publicationCheck315 (C : List (Nat × Int)) (nd : (List.map Prod.fst C).Nodup)
+  (valid : ∀ (r : Nat × Int), r ∈ C → 1 < r.fst ∧ r.fst % 2 = 1)
+  (covers : ∀ (n : Int), ∃ r, r ∈ C ∧ n % ↑r.fst = r.snd % ↑r.fst) (Q : Nat)
+  (multiple : ∀ (r : Nat × Int), r ∈ C → r.fst ∣ Q) : 315 ∣ Q
+'publicationCheck315' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Seven.Grid.cap_evaluation._native.native_decide.ax_1,
+ Seven.Grid.cubic_evaluation._native.native_decide.ax_1,
+ Seven.Grid.grid_evaluation._native.native_decide.ax_1,
+ Seven.Grid.jobs_evaluation._native.native_decide.ax_1,
+ Seven.Grid.line_evaluation._native.native_decide.ax_1,
+ Seven.Grid.phase_evaluation._native.native_decide.ax_1,
+ Seven.Five.Check.chart_evaluation._native.native_decide.ax_1]
+PASS. Every common multiple is divisible by 315. No additional hypotheses.
+Axioms: propext, Classical.choice, Quot.sound and exactly seven native_decide checks.
+Replaying the declarations with leanchecker --fresh Audit
+replaying Audit with --fresh
+Fresh kernel replay passed. The seven compiler evaluations remain trusted.
+Elapsed seconds: 1280.4
